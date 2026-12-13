@@ -12,7 +12,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/traPtitech/portal-oidc/internal/domain"
 	"github.com/traPtitech/portal-oidc/internal/usecase"
 )
 
@@ -23,7 +22,7 @@ func TestAuthSecretLogin(t *testing.T) {
 	}
 	var vector struct {
 		TrapID, Password, Secret, Hash string
-		Policy                         domain.KDFParams
+		Policy                         json.RawMessage
 	}
 	if err := json.Unmarshal(raw, &vector); err != nil {
 		t.Fatal(err)
@@ -48,15 +47,17 @@ func TestAuthSecretLogin(t *testing.T) {
 		}
 	})
 
-	stored, err := accounts.GetByID(t.Context(), a.UserId)
-	if err != nil {
+	want := mustIdentityJSON(t, map[string]any{
+		"alg":    "pbkdf2-sha256-verifier-v1",
+		"params": vector.Policy,
+		"hash":   vector.Hash,
+	})
+	const query = "SELECT auth_verifier = $2::jsonb FROM identity_accounts WHERE user_id = $1"
+	var matches bool
+	if err := testDB.QueryRowContext(t.Context(), query, a.UserId, want).Scan(&matches); err != nil {
 		t.Fatal(err)
 	}
-	want := domain.AuthVerifier{
-		Version: 1, Alg: "pbkdf2-sha256-verifier-v1",
-		Params: vector.Policy, Hash: vector.Hash,
-	}
-	if stored.AuthVerifier != want {
+	if !matches {
 		t.Fatal("stored verifier does not match the login test vector")
 	}
 
