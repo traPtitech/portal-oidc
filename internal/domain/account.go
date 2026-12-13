@@ -35,15 +35,38 @@ type AuthVerifier struct {
 	Hash    string    `json:"hash"`
 }
 
+const (
+	verifierVersion = 1
+	verifierAlg     = "pbkdf2-sha256-verifier-v1"
+)
+
+func NewAuthVerifier(secret string) (AuthVerifier, error) {
+	raw, err := DecodeSecret(secret)
+	if err != nil {
+		return AuthVerifier{}, err
+	}
+	hash := sha256.Sum256(raw)
+	return AuthVerifier{
+		Version: verifierVersion,
+		Alg:     verifierAlg,
+		Params:  CurrentKDFPolicy(),
+		Hash:    base64.RawURLEncoding.EncodeToString(hash[:]),
+	}, nil
+}
+
 func DecodeSecret(value string) ([]byte, error) {
+	if len(value) != base64.RawURLEncoding.EncodedLen(32) {
+		return nil, ErrInvalidAccount
+	}
 	b, err := base64.RawURLEncoding.Strict().DecodeString(value)
-	if err != nil || len(b) != 32 || base64.RawURLEncoding.EncodeToString(b) != value {
+	if err != nil || len(b) != 32 {
 		return nil, ErrInvalidAccount
 	}
 	return b, nil
 }
+
 func (v AuthVerifier) Validate() error {
-	if v.Version != 1 || v.Alg != "pbkdf2-sha256-verifier-v1" || v.Params != CurrentKDFPolicy() {
+	if v.Version != verifierVersion || v.Alg != verifierAlg || v.Params != CurrentKDFPolicy() {
 		return ErrInvalidAccount
 	}
 	_, err := DecodeSecret(v.Hash)

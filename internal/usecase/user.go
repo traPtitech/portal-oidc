@@ -2,9 +2,7 @@ package usecase
 
 import (
 	"context"
-	"crypto/sha256"
 	"crypto/subtle"
-	"encoding/base64"
 	"errors"
 	"time"
 
@@ -44,7 +42,7 @@ func activeUser(a *domain.Account) (*domain.User, error) {
 	return &domain.User{ID: a.UserID, TrapID: a.TrapID, Email: a.Email, EmailVerified: a.EmailVerified}, nil
 }
 func (u *userUseCase) Authenticate(ctx context.Context, trapID, secret string) (*domain.User, error) {
-	raw, err := domain.DecodeSecret(secret)
+	verifier, err := domain.NewAuthVerifier(secret)
 	if err != nil {
 		return nil, ErrInvalidPassword
 	}
@@ -55,8 +53,7 @@ func (u *userUseCase) Authenticate(ctx context.Context, trapID, secret string) (
 	if err != nil {
 		return nil, err
 	}
-	hash := sha256.Sum256(raw)
-	if subtle.ConstantTimeCompare([]byte(base64.RawURLEncoding.EncodeToString(hash[:])), []byte(a.AuthVerifier.Hash)) != 1 {
+	if subtle.ConstantTimeCompare([]byte(verifier.Hash), []byte(a.AuthVerifier.Hash)) != 1 {
 		return nil, ErrInvalidPassword
 	}
 	return activeUser(a)

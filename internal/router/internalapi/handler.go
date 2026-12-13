@@ -40,7 +40,10 @@ func (h *Handler) ProvisionUser(c *echo.Context) error {
 	if err := c.Bind(&body); err != nil {
 		return c.NoContent(http.StatusBadRequest)
 	}
-	a := accountFromRequest(body)
+	a, err := accountFromRequest(body)
+	if err != nil {
+		return c.NoContent(http.StatusUnprocessableEntity)
+	}
 	created, err := h.accounts.Provision(c.Request().Context(), a)
 	switch {
 	case errors.Is(err, domain.ErrInvalidAccount):
@@ -65,13 +68,17 @@ func (h *Handler) DeleteUser(c *echo.Context, userId uuid.UUID) error {
 	return c.NoContent(http.StatusNoContent)
 }
 
-func accountFromRequest(body gen.ProvisionRequest) domain.Account {
-	v, k := body.AuthVerifier, body.AuthVerifier.Params
-	return domain.Account{
-		UserID: body.UserId, TrapID: body.TrapId, Email: body.Email, EmailVerified: body.EmailVerified, ExpiresAt: body.ExpiresAt,
-		AuthVerifier: domain.AuthVerifier{
-			Version: v.Version, Alg: v.Alg, Hash: v.Hash,
-			Params: domain.KDFParams{Kdf: k.Kdf, Version: k.Version, Iterations: k.Iterations},
-		},
+func accountFromRequest(body gen.ProvisionRequest) (domain.Account, error) {
+	verifier, err := domain.NewAuthVerifier(body.AuthSecret)
+	if err != nil {
+		return domain.Account{}, err
 	}
+	return domain.Account{
+		UserID:        body.UserId,
+		TrapID:        body.TrapId,
+		Email:         body.Email,
+		EmailVerified: body.EmailVerified,
+		AuthVerifier:  verifier,
+		ExpiresAt:     body.ExpiresAt,
+	}, nil
 }

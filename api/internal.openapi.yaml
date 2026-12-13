@@ -105,15 +105,19 @@
             "type": "string",
             "format": "date-time"
           },
-          "authVerifier": {
-            "$ref": "#/components/schemas/AuthVerifier"
-          },
           "trapId": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32,
             "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9_-]{0,30}[a-zA-Z0-9])?$",
             "description": "Immutable case-sensitive traQ ID used for login and policy-v1 KDF salt."
+          },
+          "authSecret": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "description": "Portal forwards the 32-byte browser-derived auth_secret as unpadded base64url. portal-oidc hashes the decoded bytes with SHA-256 and stores the verifier."
           }
         },
         "required": [
@@ -122,49 +126,7 @@
           "email",
           "emailVerified",
           "expiresAt",
-          "authVerifier"
-        ]
-      },
-      "AuthVerifier": {
-        "type": "object",
-        "properties": {
-          "version": {
-            "type": "integer"
-          },
-          "alg": {
-            "type": "string"
-          },
-          "hash": {
-            "type": "string"
-          },
-          "params": {
-            "$ref": "#/components/schemas/KDFParams"
-          }
-        },
-        "required": [
-          "version",
-          "alg",
-          "hash",
-          "params"
-        ]
-      },
-      "KDFParams": {
-        "type": "object",
-        "properties": {
-          "kdf": {
-            "type": "string"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "iterations": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "kdf",
-          "version",
-          "iterations"
+          "authSecret"
         ]
       }
     }

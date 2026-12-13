@@ -40,9 +40,11 @@ func TestBrowserDerivationVector(t *testing.T) {
 	if string(expected) != string(secret) {
 		t.Fatal("Go and browser disagree")
 	}
-	hash := sha256.Sum256(secret)
-	expected, e = DecodeSecret(v.Hash)
-	if e != nil || string(hash[:]) != string(expected) {
+	verifier, e := NewAuthVerifier(v.Secret)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if verifier.Hash != v.Hash || verifier.Params != v.Policy {
 		t.Fatal("verifier mismatch")
 	}
 }
