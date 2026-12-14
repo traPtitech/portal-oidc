@@ -24,7 +24,7 @@ services:
     stdin_open: true
 
   oidc:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: oidc
@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
 
   adminer:
-    image: adminer:6.3.1-standalone
+    image: adminer:6.3.2-standalone
     environment:
       ADMINER_DEFAULT_SERVER: oidc
       ADMINER_DESIGN: pepa-linha

@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       oidc-db:
-        image: postgres:18
+        image: postgres:19
         env:
           POSTGRES_PASSWORD: password
           POSTGRES_DB: oidc
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5
 
       - name: Run tests
         run: go test -race ./...
@@ -58,7 +58,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Go
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5
 
       - name: Build binary
         run: |
@@ -72,7 +72,7 @@ jobs:
             ./cmd
 
       - name: Create Release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           generate_release_notes: true
           files: |
