@@ -52,7 +52,7 @@ Use these steps only with a disposable development or test database.
 
 1. Apply `db/schema.sql` to the OIDC database. When Docker Compose creates the database, it applies this file.
 2. Start the server with `OIDC_INTERNAL__TOKEN` set. Docker Compose sets it from `PORTAL_INTERNAL_TOKEN` in your shell.
-3. Send the fixture to the internal provision API:
+3. Send the fixture to the internal provision API. Its `authSecret` is the same value the login form submits as `auth_secret`. The server hashes the decoded bytes and stores the result in `authVerifier.hash`.
 
    ```bash
    curl -X POST http://localhost:8080/internal/users/provision \
