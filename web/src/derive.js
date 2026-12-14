@@ -1,5 +1,5 @@
 const utf8 = new TextEncoder();
-// Policy v1. The server accepts only verifiers that use these parameters.
+// Derive auth_secret from the user's traQ ID and password.
 export async function derive(trapId, password) {
   const salt = await crypto.subtle.digest(
     "SHA-256",
