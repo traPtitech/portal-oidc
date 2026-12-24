@@ -33,7 +33,7 @@ version = "2.31.0"
 backend = "go:github.com/securego/gosec/v2/cmd/gosec"
 
 [[tools."go:github.com/sqlc-dev/sqlc/cmd/sqlc"]]
-version = "1.31.1"
+version = "1.32.0"
 backend = "go:github.com/sqlc-dev/sqlc/cmd/sqlc"
 
 [[tools."go:golang.org/x/vuln/cmd/govulncheck"]]
