@@ -71,20 +71,20 @@ url = "https://github.com/pre-commit/pre-commit/releases/download/v4.7.0/pre-com
 url_api = "https://api.github.com/repos/pre-commit/pre-commit/releases/assets/637459099"
 
 [[tools.tbls]]
-version = "1.97.0"
+version = "1.98.0"
 backend = "aqua:k1LoW/tbls"
 
 [tools.tbls."platforms.linux-x64"]
-checksum = "sha256:43c81f408495d9b626d0265a6ebb57c6d1c4a5e072d3eecc3e88825cc6c64e9a"
+checksum = "sha256:964c1109cb7eb6ba301bc97a04a6465df704b393e44a9bff2c0ba173dffd5a67"
 checksum_source = "mise-versions"
-url = "https://github.com/k1LoW/tbls/releases/download/v1.97.0/tbls_v1.97.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/k1LoW/tbls/releases/assets/768577824"
+url = "https://github.com/k1LoW/tbls/releases/download/v1.98.0/tbls_v1.98.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/k1LoW/tbls/releases/assets/938027519"
 
 [tools.tbls."platforms.macos-arm64"]
-checksum = "sha256:b070982d474e84421a2046f45ab67541a0a6df209b2253a7a8f5a6b4b80ad8b9"
+checksum = "sha256:ccf86e3edbf4394fb2d357740777d55f228d0dd18a44b109298143932aa73159"
 checksum_source = "mise-versions"
-url = "https://github.com/k1LoW/tbls/releases/download/v1.97.0/tbls_v1.97.0_darwin_arm64.zip"
-url_api = "https://api.github.com/repos/k1LoW/tbls/releases/assets/768561046"
+url = "https://github.com/k1LoW/tbls/releases/download/v1.98.0/tbls_v1.98.0_darwin_arm64.zip"
+url_api = "https://api.github.com/repos/k1LoW/tbls/releases/assets/937990044"
 
 [[tools.uv]]
 version = "0.14.0"
