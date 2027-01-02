@@ -14,7 +14,7 @@ require (
 	github.com/knadh/koanf/providers/file v1.2.1
 	github.com/knadh/koanf/v2 v2.4.1
 	github.com/labstack/echo/v5 v5.5.0
-	github.com/oapi-codegen/runtime v1.11.0
+	github.com/oapi-codegen/runtime v1.11.1
 	github.com/ory/fosite v0.49.0
 	golang.org/x/crypto v0.62.0
 )
